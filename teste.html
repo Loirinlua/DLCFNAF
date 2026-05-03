@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Verificação de Segurança</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    #scare {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      display: none;
+      background: black;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #scare img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box" id="fakeSite">
+  <h2>Verificação de Segurança</h2>
+  <p>Clique no botão abaixo para confirmar que você não é um robô.</p>
+  <button onclick="ativarScare()">Não sou um robô</button>
+</div>
+
+<div id="scare">
+  <img src="data:image/jpeg;base64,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">
+  <audio id="som" src="https://www.myinstants.com/media/sounds/scream.mp3"></audio>
+</div>
+
+<script>
+  function ativarScare() {
+    document.getElementById("fakeSite").style.display = "none";
+
+    const scare = document.getElementById("scare");
+    const som = document.getElementById("som");
+
+    scare.style.display = "flex";
+    som.volume = 1.0;
+    som.play();
+  }
+</script>
+
+</body>
+</html>
